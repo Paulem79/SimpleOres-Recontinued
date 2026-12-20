@@ -16,7 +16,7 @@ pluginManagement {
 plugins {
 	id("dev.kikugie.stonecutter") version "0.10.1"
 	// Applies the right Loom variant (official or Mojang mappings) depending on the targeted version
-	id("dev.kikugie.loom-back-compat") version "0.4.3"
+	id("dev.kikugie.loom-back-compat") version "0.4.4"
 }
 
 rootProject.name = "SimpleOres"
