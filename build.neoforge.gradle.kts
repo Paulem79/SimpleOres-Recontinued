@@ -3,7 +3,7 @@ import net.paulem.buildscript.ModBuild
 import net.paulem.buildscript.VersionRangeParser
 
 plugins {
-    id("net.neoforged.moddev") version "2.0.150"
+    id("net.neoforged.moddev") version "2.0.152"
 
     `maven-publish`
     id("me.modmuss50.mod-publish-plugin") version "2.2.1"
@@ -222,13 +222,13 @@ ModBuild.licenseInJar(project)
 
 dependencies {
     // SC-Lib: multi-version helpers, embedded in the jar
-    val sclib = "net.paulem.sclib:sclib-neoforge:${stonecutter.properties.getAs<String>("sclib_version")}+$minecraftVersion"
+    val sclib = "net.paulem.sclib:sclib-neoforge:${stonecutter.properties.getAs<String>("sclib_version")}+${depOrNull("sclib_minecraft") ?: minecraftVersion}"
     implementation(sclib)
     jarJar(sclib)
 
-    // Statistics, bundled in the jar. No artifact above 26.3
-    if (stonecutter.eval(stonecutter.current.version, "<=26.3")) {
-        val faststats = "dev.faststats.metrics:neoforge:${stonecutter.properties.getAs<String>("faststats_version")}+mc$minecraftVersion"
+    // Statistics, bundled in the jar. No artifact above 26.4
+    if (stonecutter.eval(stonecutter.current.version, "<=26.4")) {
+        val faststats = "dev.faststats.metrics:neoforge:${stonecutter.properties.getAs<String>("faststats_version")}+mc${depOrNull("faststats_minecraft") ?: minecraftVersion}"
         implementation(faststats)
         jarJar(faststats)
     }

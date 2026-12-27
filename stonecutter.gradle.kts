@@ -58,8 +58,8 @@ stonecutter parameters {
     constants.put("containsBucket", containsBucket)
     constants.put("afterDeobf", afterDeobf)
 
-    // FastStats has no artifact above 26.3, on either loader
-    constants.put("hasFaststats", eval(current.version, "<=26.3"))
+    // FastStats has no artifact above 26.4, on either loader
+    constants.put("hasFaststats", eval(current.version, "<=26.4"))
 
     swaps["armorType"] = when {
         eval(current.version, "<=1.21") -> "net.minecraft.world.item.ArmorItem.Type"

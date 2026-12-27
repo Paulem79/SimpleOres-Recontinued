@@ -36,7 +36,6 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 //?} else {
 /*import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 *///?}
 //?} else {
@@ -97,7 +96,7 @@ public class ModVanillaAdvancements {
                                 new FluidStorageData(FluidVariant.of(Fluids.LAVA), FluidConstants.BUCKET))))));
                         //?} else {
                         /*holding(items, bucket, DataComponentExactPredicate.expect(BucketLibMod.FLUID_COMPONENT.get(),
-                                SimpleFluidContent.copyOf(new FluidStack(Fluids.LAVA, FluidType.BUCKET_VOLUME)))))));
+                                SimpleFluidContent.copyOf(new FluidStack(Fluids.LAVA, 1000)))))));
                         *///?}
             }
             //?} else {

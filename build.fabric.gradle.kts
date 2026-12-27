@@ -206,7 +206,7 @@ dependencies {
     add("clientCompileOnly", "org.jspecify:jspecify:1.0.1")
 
     // SC-Lib: multi-version helpers, embedded in the jar
-    val sclib = "net.paulem.sclib:sclib-fabric:${stonecutter.properties.getAs<String>("sclib_version")}+$minecraftVersion"
+    val sclib = "net.paulem.sclib:sclib-fabric:${stonecutter.properties.getAs<String>("sclib_version")}+${depOrNull("sclib_minecraft") ?: minecraftVersion}"
     dep("modImplementation", sclib)
     dep("include", sclib)
 
@@ -232,9 +232,9 @@ dependencies {
         }
     }
 
-    // Statistics, bundled in the jar. No artifact above 26.3
-    if (stonecutter.eval(stonecutter.current.version, "<=26.3")) {
-        val faststats = "dev.faststats.metrics:fabric:${stonecutter.properties.getAs<String>("faststats_version")}+mc$minecraftVersion"
+    // Statistics, bundled in the jar. No artifact above 26.4
+    if (stonecutter.eval(stonecutter.current.version, "<=26.4")) {
+        val faststats = "dev.faststats.metrics:fabric:${stonecutter.properties.getAs<String>("faststats_version")}+mc${depOrNull("faststats_minecraft") ?: minecraftVersion}"
         dep("modImplementation", faststats)
         dep("include", faststats)
     }

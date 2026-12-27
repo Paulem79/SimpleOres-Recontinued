@@ -15,19 +15,21 @@ import net.paulem.simpleores.villagers.ModLegacyVillagersTrades;
 import net.paulem.simpleores.world.ModWorldGeneration;
 //? if hasFaststats {
 import dev.faststats.ErrorTracker;
+import dev.faststats.FastStatsContext;
 import dev.faststats.Metrics;
-import dev.faststats.fabric.FabricContext;
+import dev.faststats.fabric.FastStatsFabric;
 //?}
 
 public class SimpleOresFabric implements ModInitializer {
 	//? if hasFaststats {
 	public static final ErrorTracker ERROR_TRACKER = ErrorTracker.contextAware();
 
-	private final FabricContext faststats = new FabricContext.Factory(SimpleOres.MOD_ID, SimpleOres.FASTSTATS_TOKEN)
+	private final FastStatsContext faststats = FastStatsFabric.builder(SimpleOres.MOD_ID)
+			.token(SimpleOres.FASTSTATS_TOKEN)
 			.requireConsent()
 			.errorTrackerService(ERROR_TRACKER)
 			.metrics(Metrics.Factory::create)
-			.create();
+			.build();
 	//?}
 
 	@Override

@@ -5,8 +5,9 @@ package net.paulem.simpleores.neoforge;
 import net.neoforged.bus.api.IEventBus;
 //? if hasFaststats {
 import dev.faststats.ErrorTracker;
+import dev.faststats.FastStatsContext;
 import dev.faststats.Metrics;
-import dev.faststats.neoforge.NeoForgeContext;
+import dev.faststats.neoforge.FastStatsNeoForge;
 //?}
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -30,11 +31,12 @@ public class SimpleOresNeoForge {
 	//? if hasFaststats {
 	public static final ErrorTracker ERROR_TRACKER = ErrorTracker.contextAware();
 
-	private final NeoForgeContext faststats = new NeoForgeContext.Factory(SimpleOres.MOD_ID, SimpleOres.FASTSTATS_TOKEN)
+	private final FastStatsContext faststats = FastStatsNeoForge.builder(SimpleOres.MOD_ID)
+			.token(SimpleOres.FASTSTATS_TOKEN)
 			.requireConsent()
 			.errorTrackerService(ERROR_TRACKER)
 			.metrics(Metrics.Factory::create)
-			.create();
+			.build();
 	//?}
 
 	public SimpleOresNeoForge(IEventBus modBus) {
